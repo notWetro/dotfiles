@@ -62,3 +62,8 @@ local color_scheme = require("colorschemes")
      -- kanso
      -- citruszest
 color_scheme.colorscheme_conf["onedarkpro"]()
+
+
+vim.keymap.set("n", "<leader>ex", "<cmd>FlxCompile<cr>", {
+  desc = "MOSTflexiPL: ausführen",
+})

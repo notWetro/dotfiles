@@ -782,8 +782,8 @@ local plugin_specs = {
   },
   -- MOSTflexiPL language support
   {
-    "r4gus/vim-flx",
-    ft = "flx",
+    dir = vim.fn.expand("~/programming/development/MOSTflexiPL-nvim-plugin/nvim-plugin"),
+    name = "mostflexipl",
   },
 }
 
