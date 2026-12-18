@@ -10,7 +10,7 @@ api.nvim_create_autocmd({ "BufRead" }, {
   pattern = "*",
   group = api.nvim_create_augroup("non_utf8_file", { clear = true }),
   callback = function()
-    if vim.bo.fileencoding ~= "utf-8" then
+    if vim.bo.fileencoding ~= "" and vim.bo.fileencoding ~= "utf-8" then
       vim.notify("File not in UTF-8 format!", vim.log.levels.WARN, { title = "nvim-config" })
     end
   end,
@@ -264,6 +264,9 @@ api.nvim_create_autocmd("BufWritePost", {
   callback = function(ev)
     local fpath = ev.file
     local ft = vim.api.nvim_get_option_value("filetype", { buf = ev.buf })
+    if not ft_to_command[ft] then
+      return
+    end
     local cmd = vim.deepcopy(ft_to_command[ft])
     table.insert(cmd, fpath)
 
